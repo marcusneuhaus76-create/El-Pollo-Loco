@@ -5,6 +5,7 @@ class Chicken extends MovableObject {
     height = 110;
     width = 100;
     energy = 5;
+    hitSound = new Audio('audio/chickenhit.wav');
     IMAGES_WALKING = [
         'img/3_enemies_chicken/chicken_normal/1_walk/1_w.png',
         'img/3_enemies_chicken/chicken_normal/1_walk/2_w.png',
@@ -29,11 +30,15 @@ class Chicken extends MovableObject {
         this.animate();
     }
 
-    hit() {
-    this.energy = 0;    
-    console.log('Chicken dead');
+  hit() {
+        if (this.isDead()) return;            // schon tot: nichts mehr tun
+        this.energy = 0;
+        this.hitSound.play();
+        setTimeout(() => {
+            this.hitSound.pause();
+            this.hitSound.currentTime = 0;    // zurück auf Anfang
+            }, 500);
     }
-
 
     animate() {
         setInterval(() => {
@@ -53,32 +58,4 @@ class Chicken extends MovableObject {
 }         
                 
                
-
-  /*   
-     animate() {
-            setInterval(() => {
-               if (this.isDead()) {
-                     if (this.state !== 'dead') {
-                 setTimeout(() => {
-                    this.endbossBeatenSound.play();
-                    }, 5000);   
-                }
-
-                this.setState('dead');
-                if (this.currentImage < 7000 / 200) {
-                    this.playAnimation(this.IMAGES_DEAD);
-                } else {
-                    this.isRemoved = true;
-                }
-
-                } else if (this.isHurt()) {
-                    this.setState('hurt');
-                    this.playAnimation(this.IMAGES_HURT);
-                } else {
-                    this.playAnimation(this.IMAGES_ALERT);
-                }
-            }, 200);
-        }
- */
-
 
