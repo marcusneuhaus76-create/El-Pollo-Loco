@@ -70,8 +70,6 @@ class Endboss extends MovableObject {
                  setTimeout(() => {
                     this.endbossBeatenSound.play();
                     }, 5000);   
-               
-                    // this.endbossBeatenSound.play();   // nur beim ersten Durchlauf
                 }
                 this.setState('dead');
                 if (this.currentImage < 7000 / 200) {
@@ -90,35 +88,3 @@ class Endboss extends MovableObject {
         }
 }
     
-   /*  animate() {
-        setInterval(() => {
-                if (this.isDead()) {
-                    this.playAnimation(this.IMAGES_DEAD);
-                    setTimeout(() => this.isRemoved = true, 1500);
-                    if (this.state !== 'dead') {
-                        this.setState('dead');
-                   }
-                } else if (this.isHurt()) {
-                    this.setState('hurt');
-                    this.playAnimation(this.IMAGES_HURT);
-                } else {
-                    this.playAnimation(this.IMAGES_ALERT);
-                }
-            }, 200);
-        }
- */
-
-
-/* 
-    animate() {
-        setInterval(() => {
-                if (this.isDead()) {
-                    this.playAnimation(this.IMAGES_DEAD);
-                    this.isRemoved = true;
-                } else if (this.isHurt()) {
-                    this.playAnimation(this.IMAGES_HURT);
-                } else {
-                    this.playAnimation(this.IMAGES_ALERT);
-                }
-            }, 200);
-        } */

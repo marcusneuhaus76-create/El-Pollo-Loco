@@ -1,4 +1,7 @@
+let soundAllowed = false;
 
+window.addEventListener('keydown', () => soundAllowed = true);
+window.addEventListener('click', () => soundAllowed = true);
 
 let canvas;
 // let ctx; Die Context-Variable wird herausgenommen und in die World-KLasse übergeben.

@@ -56,13 +56,15 @@ setWorld() {
 
 run() {
     setInterval(() => {
-        this.checkCollisions();  
-        this.checkThrowObjects();   
-        this.checkBottleHits();
-        this.checkIdle(this.character.isIdle());   
-    }, 200); // alle 200 Milisekunden
-}
+        this.checkCollisions();
+    }, 15);                  // ca. alle 16 ms
 
+    setInterval(() => {
+        this.checkThrowObjects();
+        this.checkBottleHits();
+        this.checkIdle(this.character.isIdle());
+    }, 200);
+}
 
 checkThrowObjects() {
     if (this.keyboard.D) {
@@ -74,10 +76,16 @@ checkThrowObjects() {
 
 checkCollisions() {
     this.level.enemies.forEach((enemy) => {
-        if (this.character.isColliding(enemy)) {
+        if (this.character.isColliding(enemy) && !enemy.isDead()) {
+                if (this.character.isAboveGround() && this.character.speedY < 0) {
+                // von oben draufgesprungen
+                enemy.hit();
+                this.character.speedY = 15; 
+       } else if (!this.character.isHurt()) {
             this.character.hit();
-            this.statusBar.setPercentage(this.character.energy)
+            this.statusBar.setPercentage(this.character.energy);
         }
+    }
     });
 }
 

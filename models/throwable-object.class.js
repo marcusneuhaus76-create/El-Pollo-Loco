@@ -11,8 +11,7 @@ class ThrowableObject extends MovableObject {
         this.y = y;
         this.height = 60;
         this.width = 50;
-        this.throw(x, y);
-        
+        this.throw(x, y); 
     }
         
     
@@ -22,7 +21,6 @@ class ThrowableObject extends MovableObject {
         this.y = y;
         this.speedY = 30; 
         this.applyGravity();
-        
         setInterval( () => {
             this.x += 10; 
             }, 25);
@@ -50,35 +48,17 @@ class ThrowableObject extends MovableObject {
 
     bottleanimate() {
         this.soundBottle.play(); 
-
         setInterval(() => {
-            
                 this.playAnimation(this.IMAGES_BOTTLEROTATION);
-           
         }, 60);
     }   
 
     bottlesplash() {
-            
             setInterval(() => {
-                
                     this.playAnimation(this.IMAGES_BOTTLE_SPLASH);
-            
             }, 60);
         } 
     
     
- /*    bottlesplash() {
-            if (this.isSplashing) return;      // nur einmal starten
-            this.isSplashing = true;
-            clearInterval(this.rotationInterval);
-            clearInterval(this.moveInterval);
-            this.speedY = 0;
-            this.acceleration = 0;             // Flasche bleibt an der Stelle
-            this.currentImage = 0;
-            setInterval(() => {
-                this.playAnimation(this.IMAGES_BOTTLE_SPLASH);
-            }, 60);
-        } */
 
 }
