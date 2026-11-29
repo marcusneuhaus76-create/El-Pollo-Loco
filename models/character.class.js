@@ -166,14 +166,7 @@ class Character extends MovableObject {
 			}
 		}, 60);
 	}
-
-	playGameSound() {
-		if (this.world.endboss.isDead()) {
-			this.gameSound.pause();
-		} else {
-			this.gameSound.play();
-		}
-	}
+	
 
 	jump() {
 		this.speedY = 30;

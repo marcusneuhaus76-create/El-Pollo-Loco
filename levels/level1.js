@@ -12,6 +12,21 @@ function createChickens(min, max) {
     return chickens;
 }
 
+function createPoults(min, max) {
+    let count = min + Math.floor(Math.random() * (max - min + 1));
+    let start = 400;                          // Abstand zum Startpunkt des Characters
+    let end = 3800;                           // vor dem Endboss (x = 2000)
+    let sectionWidth = (end - start) / count;
+    let poults = [];
+    for (let i = 0; i < count; i++) {
+        let poult = new Poult();
+        poult.x = start + i * sectionWidth + Math.random() * sectionWidth;
+        poults.push(poult);
+    }
+    return poults;
+}
+
+
 function createClouds(min, max) {
     let count = min + Math.floor(Math.random() * (max - min + 1));
     let start = 0;
@@ -27,7 +42,8 @@ function createClouds(min, max) {
 }
 const level1 = new Level(
     [
-    ...createChickens(5, 14),
+    ...createChickens(5, 10),
+    ...createPoults(5, 10),
     new Endboss(),
 ],
 
