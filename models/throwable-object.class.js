@@ -1,6 +1,7 @@
 class ThrowableObject extends MovableObject {
     
     soundBottle = new Audio('audio/beerbottle.wav');
+    bottlehitSound = new Audio('audio/glasssmash.wav');
 
     constructor(x, y) {
         super().loadImage('img/6_salsa_bottle/bottle_rotation/1_bottle_rotation.png'); 
@@ -11,10 +12,10 @@ class ThrowableObject extends MovableObject {
         this.y = y;
         this.height = 60;
         this.width = 50;
-        this.throw(x, y); 
+        this.throwshallow(x, y); 
+        //this.throw(x, y); 
     }
         
-    
  
     throw(x, y) {
         this.x = x;
@@ -25,8 +26,19 @@ class ThrowableObject extends MovableObject {
             this.x += 10; 
             }, 25);
         }
+
+
+      throwshallow(x, y) {
+        this.x = x;
+        this.y = y;
+        this.speedY = 20; 
+        this.applyGravity();
+        setInterval( () => {
+            this.x += 10; 
+            }, 25);
+        }
     
-        
+    
 
   IMAGES_BOTTLEROTATION = [
         'img/6_salsa_bottle/bottle_rotation/1_bottle_rotation.png',
@@ -47,18 +59,31 @@ class ThrowableObject extends MovableObject {
 
 
     bottleanimate() {
+        this.soundBottle.play();
+        setTimeout(() => {
+            this.bottlehitSound.play();
+            this.bottlesplash();
+        }, 500);                          // 1,5 Sekunden nach dem Aufruf
+        setInterval(() => {
+            this.playAnimation(this.IMAGES_BOTTLEROTATION);
+        }, 60);
+    }
+
+
+
+ /*    bottleanimate() {
         this.soundBottle.play(); 
+        this.bottlehitSound.play();
         setInterval(() => {
                 this.playAnimation(this.IMAGES_BOTTLEROTATION);
         }, 60);
-    }   
+    }    */
+
 
     bottlesplash() {
             setInterval(() => {
+                    this.isSplashing = true;
                     this.playAnimation(this.IMAGES_BOTTLE_SPLASH);
             }, 60);
         } 
-    
-    
-
 }

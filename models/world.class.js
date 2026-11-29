@@ -13,7 +13,7 @@ statusBar = new StatusBar('health', 0, 100);
 bottleBar = new StatusBar('bottle', 50, 100);
 coinBar = new StatusBar('coin', 100, 100);
 throwableObjects = [];
-hitSound = new Audio('audio/glasssmash.wav');
+
 
 gameOverSound = new Audio('audio/game_over.flac'); //gameOverScreen = new Overlay('img/You won, you lost/Game Over.png');
 gameWonSound = new Audio('audio/te-deum.ogg');
@@ -106,10 +106,10 @@ checkIdle(isIdle) {
 checkBottleHits() {
     this.throwableObjects.forEach((bottle) => {
         this.level.enemies.forEach((enemy) => {
-            if (!bottle.isSplashing && bottle.isColliding(enemy)){
+            if (bottle.isColliding(enemy)){
+                //this.hitSound.play();
                 enemy.hit();
                 bottle.bottlesplash();
-                this.hitSound.play();
                 console.log('Enemy hit');            
             }
         });

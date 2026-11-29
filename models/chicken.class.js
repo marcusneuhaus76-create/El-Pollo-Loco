@@ -6,6 +6,7 @@ class Chicken extends MovableObject {
     width = 100;
     energy = 5;
     hitSound = new Audio('audio/chickenhit.wav');
+    
     IMAGES_WALKING = [
         'img/3_enemies_chicken/chicken_normal/1_walk/1_w.png',
         'img/3_enemies_chicken/chicken_normal/1_walk/2_w.png',
@@ -29,6 +30,7 @@ class Chicken extends MovableObject {
         this.speed = 0.15 + Math.random() * 0.25; // Zufällige Geschwindigkeit ab 0.15 bis 0.4, damit die Hühner unterschiedlich schnell laufen
         this.animate();
     }
+    
 
   hit() {
         if (this.isDead()) return;            // schon tot: nichts mehr tun
@@ -37,8 +39,10 @@ class Chicken extends MovableObject {
         setTimeout(() => {
             this.hitSound.pause();
             this.hitSound.currentTime = 0;    // zurück auf Anfang
-            }, 500);
+              
+        }, 500);
     }
+
 
     animate() {
         setInterval(() => {
@@ -46,6 +50,7 @@ class Chicken extends MovableObject {
                 this.moveLeft();                       // nur lebende Hühner laufen
             }
         }, 1000 / 60);
+
 
         setInterval(() => {
             if (this.isDead()) {
