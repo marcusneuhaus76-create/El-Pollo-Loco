@@ -89,6 +89,7 @@ class Character extends MovableObject {
 		this.loadImages(this.IMAGES_HURT);
 		this.loadImages(this.IMAGES_IDLE);
 		this.loadImages(this.IMAGES_LONG_IDLE);
+		this.gameSound.volume = 0.3;  
 		this.applyGravity();
 		this.animate();
 	}

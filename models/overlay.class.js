@@ -10,7 +10,7 @@ class Overlay extends MovableObject {
         this.height = 480;
     }
 
-     start() {
+    start() {
         if (this.started) return;          // nur einmal starten
         this.started = true;
         this.currentImage = 0;
