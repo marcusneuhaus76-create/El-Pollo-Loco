@@ -16,7 +16,7 @@ class Overlay extends MovableObject {
         this.currentImage = 0;
         this.animationInterval = setInterval(() => {
             this.playAnimation(this.images);
-        }, 500);                           // alle 0,5 s nächstes Bild
+        }, 3000);                           // alle 0,5 s nächstes Bild
     }
 
     startend() {
