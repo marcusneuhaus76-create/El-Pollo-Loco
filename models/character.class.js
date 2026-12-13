@@ -12,6 +12,9 @@ class Character extends MovableObject {
 	dieSound = new Audio('audio/die.wav');
 	jumpSound = new Audio('audio/cartoonjump.wav');
 	gameSound = new Audio('audio/La_Cucaracha.mp3');
+	bottles = 0;            // oben bei den anderen Eigenschaften
+
+
 
 	IMAGES_WALKING = [
 		'img/2_character_pepe/2_walk/W-21.png',
@@ -92,6 +95,10 @@ class Character extends MovableObject {
 		this.gameSound.volume = 0.3;  
 		this.applyGravity();
 		this.animate();
+	}
+
+	collectBottle() {
+    	this.bottles++;      // eine Flasche mehr im Vorrat
 	}
 
     

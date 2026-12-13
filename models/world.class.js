@@ -57,6 +57,7 @@ setWorld() {
 run() {
     setInterval(() => {
         this.checkCollisions();
+        this.checkBottleCollection();
     }, 15);                  // ca. alle 16 ms
 
     setInterval(() => {
@@ -89,6 +90,15 @@ checkCollisions() {
     });
 }
 
+checkBottleCollection() {
+    this.level.bottles.forEach((bottle, index) => {
+        if (this.character.isColliding(bottle)) {
+            this.character.collectBottle();
+            this.level.bottles.splice(index, 1);     // Flasche verschwindet
+            this.bottleBar.setPercentage(this.character.bottles * 20);
+        }
+    });
+}
 
 checkIdle(isIdle) {
     console.log('isIdle', isIdle); 
@@ -152,6 +162,7 @@ draw() {
             this.endboss.isRemoved = true;
         }, 12000);
     }
+
 
     if (this.gameWon) {
         this.gameWonScreen.start();   
