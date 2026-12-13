@@ -27,6 +27,20 @@ function createPoults(min, max) {
 }
 
 
+function createBottles(min, max) {
+    let count = min + Math.floor(Math.random() * (max - min + 1));
+    let start = 300;
+    let end = 3800;
+    let sectionWidth = (end - start) / count;
+    let bottles = [];
+    for (let i = 0; i < count; i++) {
+        let bottle = new Bottle();
+        bottle.x = start + i * sectionWidth + Math.random() * sectionWidth;
+        bottles.push(bottle);
+    }
+    return bottles;
+}
+
 function createClouds(min, max) {
     let count = min + Math.floor(Math.random() * (max - min + 1));
     let start = 0;
@@ -44,7 +58,7 @@ const level1 = new Level(
     [
     ...createChickens(5, 10),
     ...createPoults(5, 10),
-    new Endboss(),
+    new Endboss()
 ],
 
 [
@@ -91,6 +105,6 @@ const level1 = new Level(
     new BackgroundObject('img/5_background/layers/3_third_layer/1.png', 6*719),
     new BackgroundObject('img/5_background/layers/2_second_layer/1.png', 6*719),
     new BackgroundObject('img/5_background/layers/1_first_layer/1.png', 6*719),
-]
-
+],
+    createBottles(5, 10)
 );
