@@ -1,3 +1,4 @@
+
 function createChickens(min, max) {
     let count = min + Math.floor(Math.random() * (max - min + 1));
     let start = 400;                          // Abstand zum Startpunkt des Characters
@@ -41,6 +42,8 @@ function createBottles(min, max) {
     return bottles;
 }
 
+
+
 function createClouds(min, max) {
     let count = min + Math.floor(Math.random() * (max - min + 1));
     let start = 0;
@@ -54,6 +57,36 @@ function createClouds(min, max) {
     }
     return clouds;
 }
+
+
+let level1;
+
+function initLevel() {
+    level1 = new Level(
+        [
+            ...createChickens(5, 10),
+            ...createPoults(5, 10),
+            new Endboss()
+        ],
+        [
+            ...createClouds(3, 8)
+        ],
+        [
+            new BackgroundObject('img/5_background/layers/air.png', -719),
+            new BackgroundObject('img/5_background/layers/3_third_layer/2.png', -719),
+            new BackgroundObject('img/5_background/layers/2_second_layer/2.png', -719),
+            new BackgroundObject('img/5_background/layers/1_first_layer/2.png', -719),
+
+            // ... alle weiteren BackgroundObject-Zeilen unverändert übernehmen (Zeilen 77–110) ...
+
+            new BackgroundObject('img/5_background/layers/1_first_layer/1.png', 6*719)
+        ],
+        createBottles(5, 10)
+    );
+}
+
+
+/*
 const level1 = new Level(
     [
     ...createChickens(5, 10),
@@ -108,3 +141,4 @@ const level1 = new Level(
 ],
     createBottles(5, 10)
 );
+*/

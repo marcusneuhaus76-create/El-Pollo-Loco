@@ -20,6 +20,11 @@ function init() {
 }
 
 
+function startGame() {
+    document.getElementById('start-screen').classList.add('d-none');
+    init();
+}
+
 window.addEventListener("keydown", (e) => {
     if(e.keyCode == 39) { // Pfeil nach rechts
         keyboard.RIGHT = true;
