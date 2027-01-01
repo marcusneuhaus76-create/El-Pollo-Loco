@@ -43,6 +43,21 @@ function createBottles(min, max) {
 }
 
 
+function createCoins(min, max) {
+    let count = min + Math.floor(Math.random() * (max - min + 1));
+    let start = 300;
+    let end = 3800;
+    let sectionWidth = (end - start) / count;
+    let coins = [];
+    for (let i = 0; i < count; i++) {
+        let coin = new Coin();
+        coin.x = start + i * sectionWidth + Math.random() * sectionWidth;
+        coins.push(coin);
+    }
+    return coins;
+}
+
+
 
 function createClouds(min, max) {
     let count = min + Math.floor(Math.random() * (max - min + 1));
@@ -118,7 +133,8 @@ function initLevel() {
             new BackgroundObject('img/5_background/layers/1_first_layer/1.png', 6*719),
         ],
                 
-        createBottles(5, 10)
+        createBottles(5, 10),
+        createCoins(5, 10)
     );
 }
 

@@ -17,19 +17,7 @@ class Bottle extends DrawableObject {
         let randomImage = this.IMAGES_BOTTLES[Math.floor(Math.random() * this.IMAGES_BOTTLES.length)];
         this.loadImage(randomImage);
         this.x = 200 + Math.random() * 1500; // Zufällige x-Position zwischen 200 und 700
-        // Zufällige Geschwindigkeit ab 0.15 bis 0.4, damit die Hühner unterschiedlich schnell laufen
     }
-
-    /* isCollected(bottle) {
-        return this.x + this.width > bottle.x &&
-            this.y + this.height > bottle.y &&
-            this.x < bottle.x + bottle.width &&
-            this.y < bottle.y + bottle.height;
-        }
- */
-
-
-
 }
  
 

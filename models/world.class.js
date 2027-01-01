@@ -146,6 +146,7 @@ draw() {
     this.addObjectsToMap(this.enemies);
     this.addObjectsToMap(this.throwableObjects)
     this.addObjectsToMap(this.level.bottles);
+    this.addObjectsToMap(this.level.coins);
     this.ctx.translate(-this.camera_x, 0);
     
     if (this.character.isDead()) {
