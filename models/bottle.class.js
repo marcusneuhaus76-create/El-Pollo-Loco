@@ -2,7 +2,7 @@ class Bottle extends DrawableObject {
     y = 360; 
     height = 70;
     width = 60;
-     isRemoved = false;
+    isRemoved = false;
     
     //hitSound = new Audio('audio/chickenhit.wav');
     

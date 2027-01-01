@@ -22,6 +22,7 @@ function init() {
 
 function startGame() {
     document.getElementById('start-screen').classList.add('d-none');
+    initLevel();
     init();
 }
 

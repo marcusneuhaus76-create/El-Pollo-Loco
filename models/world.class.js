@@ -69,7 +69,9 @@ run() {
 
 checkThrowObjects() {
     if (this.keyboard.D) {
-        let bottle = new ThrowableObject(this.character.x + 100, this.character.y + 100); 
+        let lookingLeft = this.character.otherDirection;
+        let startX = lookingLeft ? this.character.x : this.character.x + 100;
+        let bottle = new ThrowableObject(startX, this.character.y + 100, lookingLeft); 
         this.throwableObjects.push(bottle);
         }
     }

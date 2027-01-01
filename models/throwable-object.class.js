@@ -3,8 +3,9 @@ class ThrowableObject extends MovableObject {
     soundBottle = new Audio('audio/beerbottle.wav');
     bottlehitSound = new Audio('audio/glasssmash.wav');
 
-    constructor(x, y) {
+    constructor(x, y, throwLeft) {
         super().loadImage('img/6_salsa_bottle/bottle_rotation/1_bottle_rotation.png'); 
+        this.throwLeft = throwLeft;   
         this.loadImages(this.IMAGES_BOTTLEROTATION);  
         this.loadImages(this.IMAGES_BOTTLE_SPLASH);  
         this.bottleanimate();
@@ -13,30 +14,25 @@ class ThrowableObject extends MovableObject {
         this.height = 60;
         this.width = 50;
         this.throwshallow(x, y); 
-        //this.throw(x, y); 
     }
-        
- 
-    throw(x, y) {
-        this.x = x;
-        this.y = y;
-        this.speedY = 30; 
-        this.applyGravity();
-        setInterval( () => {
-            this.x += 10; 
-            }, 25);
-        }
 
 
-      throwshallow(x, y) {
+
+
+            
+    throwshallow(x, y) {
         this.x = x;
         this.y = y;
         this.speedY = 20; 
         this.applyGravity();
-        setInterval( () => {
-            this.x += 10; 
-            }, 25);
-        }
+        setInterval(() => {
+            if (this.throwLeft) {
+                this.x -= 10;
+            } else {
+                this.x += 10;
+            }
+        }, 25);
+    }
     
     
 
