@@ -10,8 +10,8 @@ canvas;
 ctx; // ariable "context"
 keyboard;
 statusBar = new StatusBar('health', 0, 100);
-bottleBar = new StatusBar('bottle', 50, 100);
-coinBar = new StatusBar('coin', 100, 100);
+bottleBar = new StatusBar('bottle', 50, 0);
+coinBar = new StatusBar('coin', 100, 0);
 throwableObjects = [];
 
 
@@ -165,7 +165,6 @@ draw() {
             this.endboss.isRemoved = true;
         }, 12000);
     }
-
 
     if (this.gameWon) {
         this.gameWonScreen.start();   
